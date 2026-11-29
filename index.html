@@ -45,7 +45,10 @@ nav .links a:hover{color:var(--ink)}
 .hero{background:var(--wash);border-bottom:1px solid var(--line)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:32px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure{margin:0}
+.ph img{width:100%;height:auto;display:block;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.ph figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .stats div{background:var(--bg);padding:16px}
 .stats b{display:block;font:800 clamp(24px,2.6vw,34px)/1 Archivo;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--soft)}
@@ -118,7 +121,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:900px){.hero .top,.split,.press{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.route::before{display:none}.cols3,.timeline{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.row{grid-template-columns:4.4em minmax(0,1fr) 6.6em}.row .eq,.row .crew{display:none}.step{grid-template-columns:2.6em minmax(0,1fr)}.step .x{grid-column:2}.bar{grid-template-columns:minmax(0,1fr) 3.4em}.bar .tr{grid-column:1/-1;grid-row:2}nav .links{display:none}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:4.4em minmax(0,1fr) 6.6em}.row .eq,.row .crew{display:none}.step{grid-template-columns:2.6em minmax(0,1fr)}.step .x{grid-column:2}.bar{grid-template-columns:minmax(0,1fr) 3.4em}.bar .tr{grid-column:1/-1;grid-row:2}nav .links{display:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -138,13 +141,14 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <p class="lead" style="margin-top:20px">We put the world's retired engineers in command of robot crews, to keep running the machines nobody wrote down. From home, a few hours a week, with an apprentice at their side.</p>
       <div class="cta"><a class="btn p" href="#book">Book a shift</a><a class="btn" href="#hands">Become an Old Hand</a></div>
     </div>
+    <figure class="ph"><img src="img/hands.jpg" alt="An old engineer's weathered hands hold a brass relay as a robot hand reaches for it" width="1600" height="893"><figcaption>AI-generated image (Gemini).</figcaption></figure>
+  </div>
     <div class="stats" aria-label="Network today">
       <div><b id="s1">318</b><span>Old Hands on shift now, of 3,100</span></div>
       <div><b id="s2">2,640</b><span>robots in the field, most working alone from the library</span></div>
       <div><b id="s3">214,670</b><span>procedures in the library</span></div>
       <div><b>$4.1M</b><span>royalties paid to Old Hands in November</span></div>
     </div>
-  </div>
   <div class="board" aria-label="Live shift board">
     <div class="bhead"><span class="live">Live shift board</span><span id="clock">Tue 27 Nov 2035 · 14:02 JST</span><span>Osaka · Tokyo · Chicago · Seoul · Munich</span></div>
     <div class="rows" id="rows">
@@ -159,6 +163,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <h2>A shift with Hiroshi, 73</h2>
     <p class="lead" style="margin-top:18px">Thirty-eight years keeping Osaka's metro signals alive. Retired in 2027. Back on shift in 2031, at his kitchen table.</p>
     <p>The robots do the lifting. Hiroshi does the part no manual covers: knowing that a 1979 relay chatters before it fails, or that someone fitted a jumper in 1996 and never drew it. Every fix he makes becomes a procedure other crews reuse, and he is paid every time they do.</p>
+    <figure class="ph" style="margin-top:24px"><img src="img/hiroshi.jpg" alt="Hiroshi, 73, at his kitchen table directing a robot crew through a screen showing an old elevator machine room" width="1600" height="893" loading="lazy"><figcaption>Hiroshi's Shift Desk: two hand controllers, a headset, and a 1978 machine room on screen. AI-generated image (Gemini).</figcaption></figure>
   </div>
   <div class="day">
     <div><time>05:40</time><p>Awake before the alarm, like always. The Shift Desk lists three jobs matched to his record: two elevators and one pump room.</p></div>
@@ -173,6 +178,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="how" style="background:var(--wash)"><div class="wrap">
   <h2>How a shift works</h2>
   <p class="lead" style="margin-top:16px">Robots handle what is written down. Old Hands handle the rest, and sign for the result.</p>
+  <figure class="ph" style="margin-top:28px"><img src="img/crew.jpg" alt="A humanoid robot works on an old relay panel while a young apprentice watches with a tablet" width="1600" height="893" loading="lazy"><figcaption>Step 4 in Sakai: the crew robot swaps the relay contact while Yui, the apprentice, follows Hiroshi's instructions. AI-generated image (Gemini).</figcaption></figure>
   <div class="route">
     <div class="stop"><div class="dot">1</div><h3>Call</h3><p>A building, utility or city reports a fault, or our records predict one.</p></div>
     <div class="stop"><div class="dot">2</div><h3>Triage</h3><p>If the library already knows this machine, robots fix it on their own.</p></div>
