@@ -71,7 +71,7 @@ nav .cta:hover{background:var(--ink);color:#000}
 
 /* chapters */
 .chap{min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;scroll-snap-stop:always;padding-block:90px 50px;background:var(--bg)}
-.chap:nth-of-type(even){background:var(--bg2)}
+.chap:not(.flip){background:var(--bg2)}
 .chap .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center;width:100%}
 .chap.flip .ph{order:2}
 .ph{position:relative;aspect-ratio:4/5;max-height:76svh;width:100%;overflow:hidden;clip-path:inset(calc(var(--reveal,0)*1%) 0 0 0 round 16px);border-radius:16px}
@@ -172,6 +172,96 @@ footer{border-top:1px solid var(--i10);scroll-snap-align:end;padding-block:50px 
 .anim .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .anim .rv.in{opacity:1;transform:none}
 
+/* knowledge clock (real 2026 data) */
+.kc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--i15);border-bottom:1px solid var(--i15)}
+.kc>div{padding:30px 26px 30px 0}
+.kc>div+div{padding-left:26px;border-left:1px solid var(--i10)}
+.kc b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kc .big b{color:var(--sig)}
+.kc span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--i50);margin-top:14px;line-height:1.6;max-width:30ch}
+.kring{display:flex;align-items:center;gap:18px}
+.kring svg{width:76px;height:76px;transform:rotate(-90deg);flex:none}
+.kring circle{fill:none;stroke-width:2}
+.kring .bg{stroke:var(--i15)}
+.kring .fg{stroke:var(--sig);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6}
+.kring b{font-size:clamp(34px,3.4vw,48px)}
+.kc .pop{animation:kpop .9s}
+@keyframes kpop{0%{color:var(--sig);transform:scale(1.06)}100%{transform:none}}
+.knote{margin-top:22px;font-size:12px;color:var(--i50);max-width:90ch;line-height:1.7}
+.knote a{text-decoration:underline;text-decoration-color:var(--i15);text-underline-offset:3px}
+
+/* shift console (interactive simulation) */
+.con{border:1px solid var(--i15);border-radius:18px;background:#050806;font-family:"IBM Plex Mono",monospace;overflow:hidden}
+.ctop{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:14px clamp(14px,2vw,22px);border-bottom:1px solid var(--i10);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--i50)}
+.ctop b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+.ctop .sp{margin-left:auto}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.feeds{display:grid;gap:1px;background:var(--i10);border-right:1px solid var(--i10)}
+.feed{background:#050806;padding:14px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;transition:background .4s}
+.fv{position:relative;aspect-ratio:16/10;border:1px solid var(--i15);border-radius:6px;overflow:hidden;background:#0a100c}
+.fv svg{position:absolute;inset:0;width:100%;height:100%}
+.fv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:2;pointer-events:none}
+.fv::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,rgba(160,255,190,.07),transparent);animation:scan 3.2s linear infinite;z-index:2}
+@keyframes scan{to{top:100%}}
+.fv .rec{position:absolute;top:5px;left:6px;font-size:8px;letter-spacing:.1em;color:var(--i50);z-index:3}
+.fv .rec::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e33;margin-right:4px;animation:pulse 1.2s infinite}
+.arm{transform-box:fill-box;transform-origin:0 100%;animation:arm 2.6s ease-in-out infinite alternate}
+.feed[data-st="stuck"] .arm{animation:none}
+@keyframes arm{0%{transform:rotate(-8deg)}100%{transform:rotate(10deg)}}
+.fi b{display:block;font-weight:500;font-size:12px;letter-spacing:.08em;color:var(--ink)}
+.fi .m{display:block;font-size:11px;color:var(--i50);font-family:"Open Sans";margin-top:2px}
+.pb{height:3px;background:var(--i10);border-radius:2px;margin:10px 0 7px;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--i70);transition:width .9s linear}
+.fs{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--i50)}
+.feed[data-st="stuck"]{background:rgba(255,106,43,.08)}
+.feed[data-st="stuck"] .fv{border-color:var(--sig)}
+.feed[data-st="stuck"] .fs{color:var(--sig)}
+.feed[data-st="stuck"] .pb i{background:var(--sig)}
+.feed[data-st="you"] .fs{color:var(--ink)}
+.feed[data-st="you"] .fv{border-color:var(--ink)}
+.cmain{padding:clamp(18px,2.6vw,32px);min-height:470px;display:flex;flex-direction:column;gap:18px}
+.cmain .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--i50)}
+.cmain .k.al{color:var(--sig)}
+.cmain h3{font-family:"Open Sans";font-weight:300;font-size:clamp(22px,2.2vw,30px);letter-spacing:.01em;line-height:1.3;max-width:30ch}
+.cmain p{font-family:"Open Sans";color:var(--i70);font-size:15px}
+.rep{border-left:2px solid var(--sig);padding:4px 0 4px 14px;font-size:12px;line-height:1.9;color:var(--i70)}
+.rep em{font-style:normal;color:var(--ink)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px}
+.cb{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;padding:13px 18px;border-radius:999px;border:1px solid var(--i15);background:none;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cb:hover,.cb:focus-visible{background:var(--ink);color:#000;border-color:var(--ink);outline:none}
+.cb.hot{border-color:var(--sig);color:var(--sig)}
+.cb.hot:hover,.cb.hot:focus-visible{background:var(--sig);color:#000}
+.cb:disabled{opacity:.35;cursor:default;background:none;color:var(--ink);border-color:var(--i15)}
+.panel{width:100%;max-width:520px;border:1px solid var(--i15);border-radius:10px;background:#0a100c}
+.panel svg{display:block;width:100%;height:auto}
+.rl{cursor:pointer;outline:none}
+.rl rect.b{fill:#0f1712;stroke:rgba(245,245,245,.45);stroke-width:1;transition:fill .3s,stroke .3s}
+.rl:hover rect.b,.rl:focus-visible rect.b{stroke:var(--ink);fill:#16231b}
+.rl.no rect.b{stroke:rgba(245,245,245,.2)}
+.rl.yes rect.b{stroke:var(--sig);fill:rgba(255,106,43,.18)}
+.rl text{fill:var(--i70);font:10px "IBM Plex Mono",monospace}
+.heat{opacity:0;transition:opacity .8s}
+.thermal .heat{opacity:1}
+.wave{display:flex;align-items:center;gap:3px;height:38px}
+.wave i{display:block;width:4px;border-radius:2px;background:var(--i50);height:4px;transition:height .08s}
+.log{font-size:12px;color:var(--i70);min-height:1.8em}
+.log b{color:var(--sig);font-weight:400}
+.steps{display:grid;gap:8px;font-size:12px;color:var(--i50)}
+.steps div::before{content:"\25CB  "}
+.steps div.ok{color:var(--ink)}
+.steps div.ok::before{content:"\25CF  ";color:var(--sig)}
+.sig{width:260px;max-width:100%;height:64px}
+.sig path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.8s ease}
+.sig.on path{stroke-dashoffset:0}
+.roy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--i15);border-bottom:1px solid var(--i15)}
+.roy div{padding:14px 12px 14px 0}
+.roy b{display:block;font-weight:400;font-size:clamp(22px,2.4vw,32px);font-variant-numeric:tabular-nums}
+.roy span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--i50)}
+.reuse{font-size:11px;color:var(--i50);height:5.6em;overflow:hidden;line-height:1.85}
+.reuse div{animation:fl .5s}
+
+@media(max-width:900px){.kc{grid-template-columns:minmax(0,1fr)}.kc>div+div{padding-left:0;border-left:0;border-top:1px solid var(--i10)}.cgrid{grid-template-columns:minmax(0,1fr)}.feeds{border-right:0;border-bottom:1px solid var(--i10);grid-template-columns:repeat(3,minmax(0,1fr))}.feed{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}.fi .m{display:none}.cmain{min-height:0}}
+@media(max-width:520px){.fi b{font-size:10px}.fs{font-size:8px}.ctop .sp{margin-left:0}}
 @media(max-width:900px){.head,.wgrid,.split,.press{grid-template-columns:minmax(0,1fr)}.steps6,.cols3,.timeline{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
  nav .links{display:none}
@@ -195,7 +285,7 @@ footer{border-top:1px solid var(--i10);scroll-snap-align:end;padding-block:50px 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap gut">
   <a class="logo" href="#top"><b></b>Old Hands</a>
-  <div class="links"><a href="#c5">A shift</a><a href="#network">Live</a><a href="#how">How it works</a><a href="#model">Business</a><a href="#press">Press</a><a href="#ai">Built with AI</a></div>
+  <div class="links"><a href="#console">Try a shift</a><a href="#network">Live</a><a href="#how">How it works</a><a href="#model">Business</a><a href="#press">Press</a><a href="#ai">Built with AI</a></div>
   <a class="cta" href="#book">Book a shift</a>
 </div></nav>
 
@@ -215,6 +305,16 @@ footer{border-top:1px solid var(--i10);scroll-snap-align:end;padding-block:50px 
   <figure class="ph"><img src="img/problem.jpg?v=2" alt="An ageing 1970s machine room" width="1200" height="1490" loading="lazy"><figcaption class="cap">AI-generated · Gemini</figcaption></figure>
   <div class="txt"><div class="rule"></div><span class="lab">The problem</span><h2 class="ttl">The machines are old. The people who knew them are retiring.</h2><p>Japan's bridges, elevators and pump rooms were built in one great burst in the 1970s. Now the builders are leaving, and nobody is coming in behind them.</p>
   <div class="figs"><div><b>63%</b><span>bridges 50+ yrs by 2033</span></div><div><b>11M</b><span>workers short, Japan 2040</span></div><div><b>2.1M</b><span>US trades unfilled 2030</span></div></div></div>
+</div></section>
+
+<section class="band gut" id="clock"><div class="wrap">
+  <div class="head rv"><div><span class="lab when">Back in 2026 · real numbers, live</span><h2 class="ttl">While you read this, experience walks out the door.</h2></div><p>This is where Old Hands begins: the people who know the machines are retiring faster than anyone can replace them. These counters run on today's data, not on our 2035 story.</p></div>
+  <div class="kc rv" aria-live="off">
+    <div class="big"><b id="kY">0.0</b><span>years of hands-on experience retired in the US and Japan since you opened this page</span></div>
+    <div><b id="kT">0</b><span>construction and maintenance workers retired today, since midnight your time</span></div>
+    <div><div class="kring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="bg" cx="38" cy="38" r="34"/><circle class="fg" id="kR" cx="38" cy="38" r="34"/></svg><b id="kN">1:15</b></div><span>until the next one retires. One every 75 seconds.</span></div>
+  </div>
+  <p class="knote">Our estimate, built on official labour surveys from both countries. US: 10.8 million construction workers, 22.7% aged 55 or older (<a href="https://www.bls.gov/spotlight/2022/the-construction-industry-labor-force-2003-to-2020/home.htm">BLS</a>, Current Population Survey). Japan: 4.78 million construction workers, 36.6% aged 55 or older (<a href="https://www.mlit.go.jp/report/press/content/001873381.pdf">MLIT</a>, Labour Force Survey). About 4.2 million people aged 55+, retiring over the next ten years: roughly 1,150 a day. We assume 30 years of experience each. Elevator, utility and factory maintenance would add more.</p>
 </div></section>
 
 <section class="chap gut flip" id="c3"><div class="wrap g">
@@ -279,6 +379,22 @@ footer{border-top:1px solid var(--i10);scroll-snap-align:end;padding-block:50px 
     <div class="rv"><span class="n">05</span><h3>Sign</h3><p>A licensed Old Hand signs the work. Every job is warranted and insured.</p></div>
     <div class="rv"><span class="n">06</span><h3>Record</h3><p>The fix joins the machine's record and the library. Its author earns a royalty on every reuse.</p></div>
   </div>
+</div></section>
+
+<section class="band gut" id="console"><div class="wrap">
+  <div class="head rv"><div><span class="lab">Try a shift · simulation</span><h2 class="ttl">Take Hiroshi's chair for one job.</h2></div><p>Three robots work alone from the library. One of them is about to stop at a machine nobody wrote down. That is where you come in.</p></div>
+  <div class="con rv" id="con">
+    <div class="ctop"><span class="live">Shift console</span><span>Old Hand <b>H. Tanaka</b> · Osaka</span><span><b id="cClk">08:34:00</b> JST</span><span>Link <b id="cRtt">38</b> ms</span><span class="sp">Your time <b id="cMine">0</b> min</span></div>
+    <div class="cgrid">
+      <div class="feeds">
+        <div class="feed" id="f0" data-st="auto"><div class="fv"><span class="rec">CREW-1</span><svg viewBox="0 0 160 100" aria-hidden="true"><g fill="none" stroke="rgba(245,245,245,.5)" stroke-width="1"><path d="M0 55h40M78 55h82M60 37V12h60"/><circle cx="60" cy="55" r="18"/><circle cx="60" cy="55" r="6"/><rect x="104" y="64" width="34" height="24" rx="2"/></g><g class="arm" fill="none" stroke="#f5f5f5" stroke-width="2"><path d="M150 100L132 74L110 66"/><path d="M110 66l-6-4M110 66l-6 4"/></g></svg></div><div class="fi"><b>CREW-1 · Kobe</b><span class="m"></span><div class="pb"><i></i></div><span class="fs"></span></div></div>
+        <div class="feed" id="f1" data-st="auto"><div class="fv"><span class="rec">CREW-2</span><svg viewBox="0 0 160 100" aria-hidden="true"><g fill="none" stroke="rgba(245,245,245,.5)" stroke-width="1"><rect x="18" y="14" width="96" height="76" rx="2"/><rect x="28" y="24" width="20" height="16"/><rect x="56" y="24" width="20" height="16"/><rect x="84" y="24" width="20" height="16"/><rect x="28" y="56" width="20" height="16"/><rect x="56" y="56" width="20" height="16"/><rect x="84" y="56" width="20" height="16"/></g><path d="M94 40C110 48 80 50 66 56" fill="none" stroke="#ff6a2b" stroke-width="1" stroke-dasharray="2 2"/><g class="arm" fill="none" stroke="#f5f5f5" stroke-width="2"><path d="M154 100L138 72L118 62"/><path d="M118 62l-6-4M118 62l-6 4"/></g></svg></div><div class="fi"><b>CREW-2 · Sakai</b><span class="m"></span><div class="pb"><i></i></div><span class="fs"></span></div></div>
+        <div class="feed" id="f2" data-st="auto"><div class="fv"><span class="rec">CREW-3</span><svg viewBox="0 0 160 100" aria-hidden="true"><g fill="none" stroke="rgba(245,245,245,.5)" stroke-width="1"><rect x="14" y="12" width="100" height="80" rx="2"/><path d="M30 24v56M46 24v56M62 24v56M78 24v56M94 24v56"/><path d="M26 44h8M42 52h8M58 40h8M74 60h8M90 48h8"/></g><g class="arm" fill="none" stroke="#f5f5f5" stroke-width="2"><path d="M152 100L136 70L112 60"/><path d="M112 60l-6-4M112 60l-6 4"/></g></svg></div><div class="fi"><b>CREW-3 · Itami</b><span class="m"></span><div class="pb"><i></i></div><span class="fs"></span></div></div>
+      </div>
+      <div class="cmain" id="cMain" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="sample">An interactive simulation of a 2035 shift. Machines, names and figures are illustrative. Sound plays when you listen through the robot.</p>
 </div></section>
 
 <section class="band gut" id="hands"><div class="wrap">
@@ -508,6 +624,107 @@ if(anim){
 const links=[...document.querySelectorAll('nav .links a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 if(hasIO){const nio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>nio.observe(s))}
+}
+</script>
+<script>
+// knowledge clock: real 2026 estimate, ~1,150 retirements a day across US + Japan construction
+{
+const $=id=>document.getElementById(id);
+const PER_DAY=1150,RATE=PER_DAY/86400,GAP=1/RATE,EXP=30,C=213.6;
+const t0=performance.now();
+const kY=$('kY'),kT=$('kT'),kN=$('kN'),kR=$('kR');
+let lastN=-1;
+function kTick(){
+ const s=(performance.now()-t0)/1000;
+ kY.textContent=(s*RATE*EXP).toFixed(1);
+ const d=new Date(),mid=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const today=Math.floor((d-mid)/1000*RATE);
+ if(today!==lastN){if(lastN>=0){kT.classList.remove('pop');void kT.offsetWidth;kT.classList.add('pop')}kT.textContent=today.toLocaleString('en-US');lastN=today}
+ const since=(d-mid)/1000%GAP,left=Math.ceil(GAP-since);
+ kN.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ kR.style.strokeDashoffset=(C*(1-since/GAP)).toFixed(1);
+}
+kTick();setInterval(kTick,250);
+}
+</script>
+<script>
+// shift console: interactive simulation of one Old Hand supervising three robots
+{
+const $=id=>document.getElementById(id);
+const main=$('cMain'),con=$('con');
+const crews=[
+ {el:$('f0'),proc:'#OH-77-120',p:38,j:0,jobs:[['Booster pump P2','1983'],['Check valve V4','1983'],['Pressure tank','1991'],['Sump pump','1979']]},
+ {el:$('f1'),proc:'#OH-31-907',p:24,j:0,jobs:[['Mitsubishi relay elevator','1978'],['Door operator','1986'],['Hoist brake','1981']]},
+ {el:$('f2'),proc:'#OH-52-011',p:66,j:0,jobs:[['Substation breaker panel','1964'],['Transfer switch','1972'],['Busbar joint','1968']]}
+];
+let step='idle',vis=false,clk=8*3600+34*60,mine=0,done=0,tried=new Set(),royT=null;
+function setCrew(i,st,txt){const c=crews[i];c.el.dataset.st=st;c.el.querySelector('.m').textContent=c.jobs[c.j%c.jobs.length].join(' · ');c.el.querySelector('.fs').textContent=txt||('Autonomous · '+c.proc);c.el.querySelector('.pb i').style.width=Math.min(100,c.p)+'%'}
+crews.forEach((_,i)=>setCrew(i,'auto'));
+
+const T={
+idle:()=>`<span class="k">08:34 · three crews, all autonomous</span><h3>Right now the robots don't need you.</h3><p>Each crew works from a procedure in the library that an Old Hand wrote. You watch the feeds on the left. Keep an eye on CREW-2.</p><div class="cbtns"><button class="cb" data-a="skip">Skip to the call</button></div>`,
+alert:()=>`<span class="k al">CREW-2 · Sakai · needs an Old Hand</span><h3>A 1978 elevator is stuck between floors 4 and 5. The robot has stopped.</h3><div class="rep">Machine: Mitsubishi relay controller, 1978 (model discontinued 1994)<br>Library matches: <em>0</em><br>Robot's best guess: replace the controller board · confidence <em>31%</em> · part out of production<br>Found: jumper wire <em>J7</em>, not on any drawing</div><div class="cbtns"><button class="cb hot" data-a="take">Take control</button></div>`,
+diag:()=>`<span class="k">You are in control of CREW-2</span><h3>The robot sees every wire. It can't tell which one is wrong.</h3>
+<div class="panel" id="pnl"><svg viewBox="0 0 300 190" role="group" aria-label="Relay panel, six relays K1 to K6">
+<defs><radialGradient id="hg"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></radialGradient></defs>
+<rect x="8" y="8" width="284" height="174" rx="4" fill="none" stroke="rgba(245,245,245,.25)"/>
+<g stroke="rgba(245,245,245,.25)" fill="none"><path d="M100 50h15M185 50h15M100 125h15M185 125h15M65 75v25M150 75v25M235 75v25"/></g>
+${[[30,25,1],[115,25,2],[200,25,3],[30,100,4],[115,100,5],[200,100,6]].map(([x,y,k])=>`<g class="rl" data-k="${k}" tabindex="0" role="button" aria-label="Relay K${k}"><rect class="b" x="${x}" y="${y}" width="70" height="50" rx="3"/><circle cx="${x+18}" cy="${y+25}" r="9" fill="none" stroke="rgba(245,245,245,.4)"/><path d="M${x+36} ${y+18}h22M${x+36} ${y+32}h16" stroke="rgba(245,245,245,.4)"/><text x="${x+6}" y="${y+46}">K${k}</text></g>`).join('')}
+<g pointer-events="none"><circle class="heat" cx="65" cy="128" r="40" fill="url(#hg)"/><circle class="heat" cx="150" cy="128" r="24" fill="url(#hg)" opacity=".45"/></g>
+<path d="M246 76C268 92 210 96 170 104" fill="none" stroke="#ff6a2b" stroke-width="1.2" stroke-dasharray="3 3"/><text x="228" y="92" fill="#ff6a2b" font-size="9" font-family="IBM Plex Mono">J7 ?</text>
+</svg></div>
+<div class="cbtns"><button class="cb" data-a="listen">Listen through the robot</button><button class="cb" data-a="thermal">Thermal view</button></div>
+<div class="wave" id="wave" aria-hidden="true">${'<i></i>'.repeat(36)}</div>
+<div class="log" id="log">Use the robot's senses, then tap the relay you would send it to.</div>`,
+fix:()=>`<span class="k">CREW-2 · carrying out your call</span><h3>A worn contact on relay K4. The robot does the work. You watch its hands.</h3><div class="steps" id="stp">${['Lock out power, tag applied','Remove the K4 cover','Burnish the contact, re-tension the spring','Reassemble, restore power','Test run: floor 4 → 5 → 1','Yui, apprentice on site, checks it by hand'].map(s=>`<div>${s}</div>`).join('')}</div><div class="cbtns"><button class="cb hot" data-a="sign" disabled>Sign and warrant the job</button></div>`,
+sign:()=>`<span class="k">Signed</span><h3>You answer for this job. That is what the client pays for.</h3><svg class="sig" id="sig" viewBox="0 0 260 64" aria-hidden="true"><path d="M8 44c14-30 22-34 20-8s8 10 16-10 6 30 18 14 10-20 22-6 14 16 26-2 4-20 14 4 20 8 32-6 18-4 30 4 22 6 40-6"/></svg><div class="rep">H. Tanaka · licence JP-EL-0442 · 08:51 JST<br>Warranted 12 months · insured</div>`,
+lib:()=>`<span class="k al">Saved to the library</span><h3>Your fix is now procedure #OH-118-442. Next time, a robot does it alone.</h3>
+<div class="roy"><div><b id="rU">0</b><span>reuses, first 30 days</span></div><div><b id="rY">¥0</b><span>your royalties</span></div><div><b>${Math.max(1,Math.round(mine))} min</b><span>your time</span></div></div>
+<div class="reuse" id="reu"></div>
+<p>Meanwhile CREW-1 and CREW-3 finished <span id="dn">${done}</span> jobs without you. One Old Hand, three robots.</p>
+<div class="cbtns"><button class="cb" data-a="again">Run the shift again</button></div>`
+};
+function show(s){step=s;main.innerHTML=T[s]();bindPanel()}
+function log(h){const l=$('log');if(l)l.innerHTML=h}
+
+function bindPanel(){
+ main.querySelectorAll('.rl').forEach(g=>{
+  const pick=()=>{if(step!=='diag')return;const k=+g.dataset.k;
+   if(k===4){g.classList.add('yes');log('<b>K4.</b> '+(tried.size?'That is it.':'Good instinct.')+' Sending CREW-2 in.');setTimeout(goFix,1100)}
+   else{g.classList.add('no');tried.add(k);log(`K${k}: contacts clean, coil normal. Not this one.`+(k===3||k===6?' And J7 is only a bypass someone fitted in 1996.':''))}};
+  g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+ });
+}
+function chatter(){try{const A=new(window.AudioContext||window.webkitAudioContext)(),sr=A.sampleRate,len=Math.floor(sr*2.4),b=A.createBuffer(1,len,sr),d=b.getChannelData(0);let t=0;while(t<len){const n=Math.floor(sr*.005);for(let i=0;i<n&&t+i<len;i++)d[t+i]+=(Math.random()*2-1)*Math.exp(-i/(n/5))*.7;t+=Math.floor(sr*(.055+Math.random()*.08))}for(let i=0;i<len;i++)d[i]+=Math.sin(2*Math.PI*50*i/sr)*.03;const s=A.createBufferSource(),g=A.createGain();g.gain.value=.45;s.buffer=b;s.connect(g).connect(A.destination);s.start();s.onended=()=>A.close()}catch(e){}}
+function wave(){const bars=[...main.querySelectorAll('#wave i')];let n=0;const iv=setInterval(()=>{bars.forEach(b=>b.style.height=(Math.random()<.35?8+Math.random()*30:3+Math.random()*6)+'px');if(++n>30){clearInterval(iv);bars.forEach(b=>b.style.height='4px')}},80)}
+
+main.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ if(a==='skip'){crews[1].p=62;stuck()}
+ else if(a==='take'){setCrew(1,'you','You are in control');show('diag')}
+ else if(a==='listen'){chatter();wave();log('Listening… <b>chatter</b>, irregular, about eleven a second, from the lower left. A contact that will not stay closed.')}
+ else if(a==='thermal'){$('pnl').classList.add('thermal');log('<b>K4</b> runs 9 °C warmer than its neighbours. J7 is cold: a red herring.')}
+ else if(a==='sign'){show('sign');requestAnimationFrame(()=>requestAnimationFrame(()=>$('sig').classList.add('on')));setTimeout(goLib,2300)}
+ else if(a==='again'){reset()}
+});
+function stuck(){setCrew(1,'stuck','Stopped · no library match');show('alert')}
+function goFix(){show('fix');const rows=[...main.querySelectorAll('#stp div')];rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('ok');crews[1].p=62+(i+1)*38/rows.length;setCrew(1,'you','Executing your plan');if(i===rows.length-1)main.querySelector('[data-a="sign"]').disabled=false},700+i*800))}
+function goLib(){show('lib');crews[1].proc='#OH-118-442';crews[1].p=0;crews[1].j++;setCrew(1,'auto','Done · saved as #OH-118-442');
+ const cities=['Nagoya','Busan','Kobe','Kyoto','Chicago','Osaka','Seoul','Munich','Yokohama'];let u=0;
+ clearInterval(royT);royT=setInterval(()=>{if(!$('rU')){clearInterval(royT);return}u++;$('rU').textContent=u;$('rY').textContent='¥'+(u*1500).toLocaleString('en-US');
+  const r=document.createElement('div');r.textContent=`Day ${Math.ceil(u*30/41)} · ${cities[(u*7)%cities.length]} · CREW-${10+((u*13)%80)} reused it · ¥1,500`;const box=$('reu');box.prepend(r);if(box.children.length>3)box.lastChild.remove();
+  if(u>=41)clearInterval(royT)},190)}
+function reset(){clearInterval(royT);crews[1].p=20;crews[1].j=0;crews[1].proc='#OH-31-907';tried.clear();mine=0;$('cMine').textContent=0;setCrew(1,'auto');show('idle')}
+
+setInterval(()=>{if(!vis)return;
+ clk++;const h=Math.floor(clk/3600)%24,m=Math.floor(clk/60)%60,s=clk%60;$('cClk').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+ $('cRtt').textContent=31+Math.floor(Math.random()*15);
+ [0,2].forEach(i=>{const c=crews[i];c.p+=2+Math.random()*3;if(c.p>=100){c.p=0;c.j++;done++;const dn=$('dn');if(dn)dn.textContent=done}setCrew(i,'auto')});
+ if(step==='idle'){crews[1].p+=2.2;setCrew(1,'auto');if(crews[1].p>=62){crews[1].p=62;stuck()}}
+ if(step==='diag'||step==='fix'||step==='sign'){mine+=.5;$('cMine').textContent=Math.round(mine)}
+ if(step==='lib'){crews[1].p+=2.5;if(crews[1].p>=100){crews[1].p=0;crews[1].j++}setCrew(1,'auto')}
+},1000);
+show('idle');
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.25}).observe(con);else vis=true;
 }
 </script>
 
