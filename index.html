@@ -139,8 +139,8 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
       <div class="cta"><a class="btn p" href="#book">Book a shift</a><a class="btn" href="#hands">Become an Old Hand</a></div>
     </div>
     <div class="stats" aria-label="Network today">
-      <div><b id="s1">1,184</b><span>Old Hands on shift now</span></div>
-      <div><b id="s2">3,402</b><span>robots in the field</span></div>
+      <div><b id="s1">318</b><span>Old Hands on shift now, of 3,100</span></div>
+      <div><b id="s2">2,640</b><span>robots in the field, most working alone from the library</span></div>
       <div><b id="s3">214,670</b><span>procedures in the library</span></div>
       <div><b>$4.1M</b><span>royalties paid to Old Hands in November</span></div>
     </div>
@@ -209,10 +209,12 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
     <div>
       <h3>Who pays</h3>
       <p class="muted" style="margin-top:10px">Building managers, rail and water utilities, city governments, hospitals, and robot fleet operators whose crews stall on machines they don't know.</p>
+      <h3 style="margin-top:22px">Why they switch</h3>
+      <p class="muted" style="margin-top:10px">Not price: a job costs about what a technician visit does today. They switch because a technician is a week away and an Old Hand is twenty minutes away, and because for orphaned machines from defunct brands there is often nobody else at all.</p>
       <h3 style="margin-top:22px">Three revenue lines</h3>
       <p class="muted" style="margin-top:10px"><b>Shifts:</b> about $450 per job. <b>Continuous care:</b> a monthly plan per building with predictive records and a response guarantee. <b>Library licences:</b> fleets pay per reuse of a procedure, and authors share the fee.</p>
       <h3 style="margin-top:22px">The market</h3>
-      <p class="muted" style="margin-top:10px">Elevator maintenance alone is a $36 to 42 billion market, and the service business already earns Otis about 90% of its segment profit. Facility management is projected at $1.4 to 2.5 trillion by 2030. Japan spends over ¥5 trillion a year maintaining public infrastructure, rising toward ¥7 trillion.</p>
+      <p class="muted" style="margin-top:10px">Elevator maintenance alone is a $36 to 42 billion market, and service already earns Otis most of its segment profit (about 90% by our estimate). Facility management is projected at $1.4 to 2.5 trillion by 2030. Japan spends over ¥5 trillion a year maintaining public infrastructure, rising toward ¥7 trillion.</p>
       <p class="muted"><b>$1.5 billion in revenue needs only about 2,900 Old Hands.</b> Japan alone has 9.4 million workers over 65.</p>
     </div>
     <div class="scroll">
@@ -271,7 +273,9 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
         <tr><td>Robots learn everything and Old Hands become unnecessary</td><td>That is the plan for routine work, which is why authors earn royalties. Value moves to the long tail of rare machines, and to the signature.</td></tr>
         <tr><td>Elevator majors build this themselves</td><td>They sell modernisation. Our niche is orphaned equipment: defunct brands and out-of-line systems. They are natural partners and acquirers.</td></tr>
         <tr><td>Unions see a threat</td><td>Our Old Hands are retired union members. We offer post-retirement income and royalties to the trade, not around it.</td></tr>
-        <tr><td>Licensing for remote supervision differs by country</td><td>Old Hands keep their licences active, and we launch where remote inspection is already accepted, starting with Japan.</td></tr>
+        <tr><td>Isn't this just remote assistance?</td><td>Remote-assist tools put an expert on a video call with a technician who is already there. We remove the need for that technician: the crew is robotic, the expert is retired, and every fix becomes an owned, licensed procedure.</td></tr>
+        <tr><td>Robots aren't dexterous enough</td><td>True in 2026. We start with diagnosis and simple manipulation, use specialised robots alongside humanoids, and the Old Hand takes over the exceptions. The apprentice handles the last hand check.</td></tr>
+        <tr><td>Licensing for remote supervision differs by country</td><td>Old Hands keep their licences active, and we launch where remote inspection is already practised, starting with Japan.</td></tr>
         <tr><td>Exploiting older workers</td><td>Light hours, from home, with royalties that outlast the shift. Old Hands hold equity in the guild that sets the rules.</td></tr>
       </tbody>
     </table>
@@ -350,7 +354,7 @@ function render(){
 }
 render();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let n1=1184,n2=3402,n3=214670;
+let n1=318,n2=2640,n3=214670;
 const fmt=x=>x.toLocaleString('en-US');
 setInterval(()=>{
  for(let i=0;i<start.length;i++)start[i]++;
