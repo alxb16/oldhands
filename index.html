@@ -123,9 +123,19 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:900px){.hero .top,.split,.press{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.route::before{display:none}.cols3,.timeline{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:4.4em minmax(0,1fr) 6.6em}.row .eq,.row .crew{display:none}.step{grid-template-columns:2.6em minmax(0,1fr)}.step .x{grid-column:2}.bar{grid-template-columns:minmax(0,1fr) 3.4em}.bar .tr{grid-column:1/-1;grid-row:2}nav .links{display:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--sig);transform-origin:0 50%;transform:scaleX(0);z-index:9}
+nav .links a.on{color:var(--green);font-weight:600}
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .bar .tr i{transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.anim .stop .dot{transition:background .4s,color .4s,transform .4s}
+.anim .stop.in .dot{transform:scale(1.06)}
+.ph{overflow:hidden;border-radius:12px}
+.ph img{will-change:transform}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.anim .rv{opacity:1;transform:none}}
 </style>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 </head>
 <body>
 <nav><div class="wrap">
@@ -371,6 +381,68 @@ setInterval(()=>{
  document.getElementById('s3').textContent=fmt(n3);
  render();
 },4000);
+}
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const bar=document.getElementById('progress');
+const heroImgs=[...document.querySelectorAll('.ph img')];
+let ticking=false;
+function onScroll(){
+ if(ticking)return;ticking=true;
+ requestAnimationFrame(()=>{
+  const h=root.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;
+  if(!reduce){
+   heroImgs.forEach(img=>{
+    const r=img.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    const p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    img.style.transform=`scale(1.08) translateY(${(p*-24).toFixed(1)}px)`;
+   });
+  }
+  ticking=false;
+ });
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+if(!reduce&&'IntersectionObserver' in window){
+ root.classList.add('anim');
+ const sel='.band h2,.band .lead,.split>div>p,.card,.stop,.day>div,.timeline>div,.step,.press,.ph,.scroll,.bars,.src,#book .cta';
+ const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero'));
+ els.forEach(e=>{
+  e.classList.add('rv');
+  const sib=[...e.parentElement.children].filter(x=>x.matches(sel));
+  e.style.transitionDelay=Math.min(sib.indexOf(e),6)*90+'ms';
+ });
+ const fills=[...document.querySelectorAll('.bar .tr i')];
+ fills.forEach(i=>{i.dataset.w=i.style.width;i.style.width='0%'});
+ const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;
+  const t=en.target;t.classList.add('in');
+  if(t.classList.contains('bars'))t.querySelectorAll('.tr i').forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w,k*180));
+  io.unobserve(t);
+ }),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ els.forEach(e=>io.observe(e));
+
+ const counters=[['s1',318],['s2',2640],['s3',214670]];
+ counters.forEach(([id,to])=>{
+  const el=document.getElementById(id);const t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-(1-k)**3));if(!el.dataset.live)el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ });
+}
+
+const links=[...document.querySelectorAll('nav .links a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+ const nio=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}
+ }),{rootMargin:'-45% 0px -50% 0px'});
+ secs.forEach(s=>nio.observe(s));
+}
 }
 </script>
 
