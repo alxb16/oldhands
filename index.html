@@ -589,6 +589,7 @@ function frame(){
  if(!anim){wsp.forEach(s=>s.classList.add('lit'));return}
  chaps.forEach(c=>{
   const r=c.getBoundingClientRect();
+  if(r.top>innerHeight*1.05||r.bottom<-innerHeight*.05)return;
   const enter=clamp((innerHeight-r.top)/(innerHeight*.75));
   const ph=c.querySelector('.ph');
   ph.style.setProperty('--reveal',((1-enter)*100).toFixed(1));
