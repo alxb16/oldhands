@@ -272,6 +272,20 @@ footer{border-top:1px solid var(--i10);scroll-snap-align:end;padding-block:50px 
 
 @media(max-width:900px){.kc{grid-template-columns:minmax(0,1fr)}.kc>div+div{padding-left:0;border-left:0;border-top:1px solid var(--i10)}.cgrid{grid-template-columns:minmax(0,1fr)}.feeds{border-right:0;border-bottom:1px solid var(--i10);grid-template-columns:repeat(3,minmax(0,1fr))}.feed{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}.fi .m{display:none}.cmain{min-height:0}}
 @media(max-width:520px){.fi b{font-size:10px}.fs{font-size:8px}.ctop .sp{margin-left:0}}
+/* precedents (real, 2026) */
+.prec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--i15)}
+.prec>div{padding:28px 26px 30px 0}
+.prec>div+div{padding-left:26px;border-left:1px solid var(--i10)}
+.prec b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.prec h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:14px 0 10px;color:var(--ink);font-weight:400;line-height:1.6}
+.prec p{color:var(--i70);font-size:15px}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px);margin-top:56px;padding-top:34px;border-top:1px solid var(--i15)}
+.gap h3{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--sig);font-weight:400}
+.gap ol{margin:0;padding-left:1.2em;color:var(--i70)}
+.gap li{margin-bottom:10px;padding-left:6px}
+.gap li::marker{color:var(--i50);font-family:"IBM Plex Mono",monospace;font-size:12px}
+@media(max-width:900px){.prec{grid-template-columns:repeat(2,minmax(0,1fr))}.prec>div:nth-child(3){padding-left:0;border-left:0}.prec>div:nth-child(n+3){border-top:1px solid var(--i10)}.gap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.prec{grid-template-columns:minmax(0,1fr)}.prec>div+div{padding-left:0;border-left:0;border-top:1px solid var(--i10)}}
 @media(max-width:900px){.head,.wgrid,.split,.press{grid-template-columns:minmax(0,1fr)}.steps6,.cols3,.timeline{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
  nav .links{display:none}
@@ -1034,6 +1048,25 @@ nav .links a:focus-visible{color:var(--ink)}
     <p>"We're not a robotics company," its founder says. "Robots are the cheap part now. We sell context, and somebody willing to answer for it." Clients pay about $450 a job. The library, now licensed to robot makers, is where the margin lives.</p>
     <p>Critics call it a stopgap until robots learn the rest. The company agrees, and says that is the point: every shift teaches the machines, and pays the people who taught them.</p>
   </div>
+</div></section>
+
+<section class="band gut" id="precedents"><div class="wrap">
+  <div class="head rv"><div><span class="lab when">Back in 2026 · real, not fiction</span><h2 class="ttl">Parts of this already exist.</h2></div><p>Old Hands is a story set in 2035. These are not. Each one proves a piece of the idea. None of them proves all of it.</p></div>
+  <div class="prec">
+    <div class="rv"><b>1,500+</b><h3>Bosch senior experts</h3><p>Since 1999 Bosch has hired its own retirees back for projects. It started with 30. About 140 are registered in Japan alone.</p></div>
+    <div class="rv"><b>10,000+</b><h3>Retired scientists and engineers</h3><p>YourEncore, a US network, places them as consultants with more than 150 companies.</p></div>
+    <div class="rv"><b>~3,000</b><h3>COBOL volunteers, 2020</h3><p>When New Jersey's decades-old unemployment system buckled, the governor asked for COBOL programmers. Many who knew it were retired. About 3,000 applied.</p></div>
+    <div class="rv"><b>39%</b><h3>Of US workers 65+ had retired before</h3><p>And came back. Of those who returned, 82% had planned to all along (RAND).</p></div>
+  </div>
+  <div class="gap rv">
+    <h3>What none of them prove</h3>
+    <ol>
+      <li>That a retired technician will work <em>through a robot</em>, not just come back to work.</li>
+      <li>That building owners will pay for it, and how much.</li>
+      <li>That royalties on reused fixes motivate more than an hourly rate.</li>
+    </ol>
+  </div>
+  <p class="sample" style="margin-top:26px">Our field interviews test these three next. Sources: <a href="https://www.rand.org/pubs/articles/2018/why-unretirement-is-working-for-older-americans.html" style="text-decoration:underline">RAND</a>, <a href="https://bosch-presse.de/pressportal/de/en/senior-experts-working-for-bosch-worldwide-107713.html" style="text-decoration:underline">Bosch</a>, <a href="https://www.bosch.co.jp/press/rbjp-2010-02/media/C_CGR-JP-2020-15-en.pdf" style="text-decoration:underline">Bosch Japan</a>, <a href="https://www.entrepreneur.com/leadership/for-struggling-startups-retirees-are-coming-to-the-rescue/325666" style="text-decoration:underline">Entrepreneur on YourEncore</a>, <a href="https://www.npr.org/2020/04/22/841682627/cobol-cowboys-aim-to-rescue-sluggish-state-unemployment-systems" style="text-decoration:underline">NPR on COBOL</a>.</p>
 </div></section>
 
 <section class="band gut"><div class="wrap">
