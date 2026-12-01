@@ -732,7 +732,7 @@ nav#nav a:focus-visible,.navMenuBtn:focus-visible,.navSheet a:focus-visible,.nav
 /* ==== enh: snap ==== */
 /* snap: every story screen (hero, chapters, clock) is exactly one viewport tall; content scales to fit */
 .hero{min-height:0}
-@media(min-width:801px){
+@media(min-width:801px) and (pointer:fine){
  .chap{height:100svh;min-height:0;padding-block:clamp(76px,11vh,104px) clamp(20px,4vh,44px);overflow:hidden}
  .chap .g{zoom:var(--fit,1)}
  .ph{max-height:calc(100svh - 150px)}
@@ -744,11 +744,13 @@ nav#nav a:focus-visible,.navMenuBtn:focus-visible,.navSheet a:focus-visible,.nav
  .chap .go{margin-top:clamp(16px,3.2vh,30px)}
  .chap .txt>.visnum{top:0;font-size:clamp(90px,17vh,170px)}
 }
-#clock{height:100svh;min-height:0;display:flex;align-items:center;padding-block:clamp(76px,11vh,104px) clamp(20px,4vh,44px);overflow:hidden}
-#clock>.wrap{width:100%;zoom:var(--fit,1)}
-#clock .head{margin-bottom:clamp(20px,4vh,48px)}
-#clock .kc b{font-size:clamp(32px,min(5.4vw,8.5vh),76px)}
-#clock .kc>div{padding-block:clamp(16px,3.4vh,30px)}
+@media(min-width:801px) and (pointer:fine){
+ #clock{height:100svh;min-height:0;display:flex;align-items:center;padding-block:clamp(76px,11vh,104px) clamp(20px,4vh,44px);overflow:hidden}
+ #clock>.wrap{width:100%;zoom:var(--fit,1)}
+ #clock .head{margin-bottom:clamp(20px,4vh,48px)}
+ #clock .kc b{font-size:clamp(32px,min(5.4vw,8.5vh),76px)}
+ #clock .kc>div{padding-block:clamp(16px,3.4vh,30px)}
+}
 /* keep transitions smooth: pause decorative loops while a snap is running */
 html.snapping .visgrain,html.snapping .viscue i::after,html.snapping .vishud *{animation-play-state:paused!important}
 /* lighter frames while a snap runs: no live blur behind the nav, images on their own layers */
@@ -765,6 +767,8 @@ html.snapping nav.solid{-webkit-backdrop-filter:none;backdrop-filter:none;backgr
 /* the hero recedes with depth: its title drifts up faster than the photo */
 .hero.stk .t{transform:translate3d(0,calc(var(--out,0) * -12vh),0);opacity:calc(1 - var(--out,0) * 1.4)}
 @media(prefers-reduced-motion:reduce){.stk{transform:none;border-radius:0;box-shadow:none}.stk>.stkshade{display:none}}
+/* phones and tablets: chapter photos fill the screen (drop the browser's default figure margin) */
+@media(max-width:800px){.chap .ph{margin:0}}
 
 
 /* ==== enh: a11y ==== */
@@ -2189,7 +2193,10 @@ const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse=matchMedia('(pointer: coarse)').matches;
 const story=[...document.querySelectorAll('#top,.chap,#clock')];
-if(net&&story.length){
+// phones and tablets: plain native scrolling, no pinning or snapping (screens there are taller than the window)
+const desk=!coarse&&innerWidth>800;
+if(!desk)root.classList.add('nosnap');
+if(desk&&net&&story.length){
  story.forEach((s,i)=>{s.classList.add('stk');s.style.zIndex=10+i;const d=document.createElement('div');d.className='stkshade';d.setAttribute('aria-hidden','true');s.appendChild(d)});
  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
@@ -2233,7 +2240,7 @@ if(net&&story.length){
  const maxY=()=>root.scrollHeight-innerHeight;
  function loop(t){
   const dt=Math.min(48,lt?Math.max(0,t-lt):16);lt=t;
-  const tau=mode==='snap'?150:110;                     // ease-out: quick start, long soft landing
+  const tau=mode==='snap'?200:170;                     // ease-out: quick start, long soft landing
   cur+=(tgt-cur)*(1-Math.exp(-dt/tau));
   if(Math.abs(tgt-cur)<.5)cur=tgt;
   scrollTo({top:cur,behavior:'instant'});fx();
@@ -2259,9 +2266,9 @@ if(net&&story.length){
  let gDir=0,gCount=0,lastW=0,idle=0;
  function settle(){
   if(!inStory(tgt,1)||T.some(t=>Math.abs(t-tgt)<2))return;
-  mode='snap';tgt=nearest(tgt+gDir*innerHeight*.3);start();   // lean toward the direction of travel
+  mode='snap';tgt=nearest(tgt+gDir*innerHeight*.12);start();   // lean slightly toward the direction of travel
  }
- const armSettle=()=>{clearTimeout(idle);idle=setTimeout(settle,170)};
+ const armSettle=()=>{clearTimeout(idle);idle=setTimeout(settle,220)};
  if(!coarse){
   addEventListener('wheel',e=>{
    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
@@ -2271,13 +2278,14 @@ if(net&&story.length){
    e.preventDefault();
    if(!running){cur=tgt=scrollY}
    const dir=Math.sign(d),now=performance.now(),gap=now-lastW;lastW=now;
-   if(!inStory(tgt,dir)){mode='free';tgt+=d;gDir=dir;start();return}      // normal part: smooth free scroll
+   if(!inStory(tgt,dir)){mode='free';tgt+=d*.6;gDir=dir;start();return}   // normal part: smooth free scroll, gentler
    const trackpad=e.deltaMode===0&&Math.abs(d)<40;
-   const fresh=gap>260||dir!==gDir;gDir=dir;
+   const fresh=gap>320||dir!==gDir;gDir=dir;
    if(fresh&&!trackpad){gCount=1;const n=stepFrom(tgt,dir);if(n!==null){mode='snap';tgt=n;start()}return}   // one notch: one screen
    gCount++;
-   if(gCount===2&&!trackpad)tgt=cur;                  // rapid notches: let go of the snap and scroll freely
-   mode='free';tgt+=d*(trackpad?1:1.5);start();armSettle();
+   if(!trackpad&&gCount<4)return;                     // 2nd and 3rd quick notches are absorbed by the running snap
+   if(gCount===4&&!trackpad)tgt=cur;                  // a sustained fast spin: let go of the snap and scroll freely
+   mode='free';tgt+=d*(trackpad?.6:.7);start();armSettle();
   },{passive:false});
  }
  addEventListener('keydown',e=>{
@@ -2293,19 +2301,6 @@ if(net&&story.length){
   const n=stepFrom(tgt,dir);if(n===null)return;
   e.preventDefault();gDir=dir;mode='snap';tgt=n;start();
  });
- // touch: native swipe and momentum, then settle onto a screen (a short swipe completes one step)
- if(coarse){
-  let touching=false,t0=0,tIdle=0,tDir=0;
-  addEventListener('touchstart',()=>{touching=true;t0=scrollY},{passive:true});
-  addEventListener('touchend',()=>{touching=false;tDir=Math.sign(scrollY-t0)},{passive:true});
-  addEventListener('scroll',()=>{if(touching)return;clearTimeout(tIdle);tIdle=setTimeout(()=>{
-   const y=scrollY;if(!inStory(y,1)||T.some(t=>Math.abs(t-y)<2))return;
-   let n=null;
-   if(tDir&&Math.abs(y-t0)<innerHeight*.9)n=stepFrom(t0,tDir);
-   if(n===null)n=nearest(y+tDir*innerHeight*.3);
-   scrollTo({top:n,behavior:reduce?'instant':'smooth'});
-  },140)},{passive:true});
- }
  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,120)});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
  addEventListener('load',fit);fit();
